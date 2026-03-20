@@ -1,0 +1,605 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  ShoppingBag, 
+  Menu, 
+  X, 
+  Instagram, 
+  Twitter, 
+  Facebook, 
+  MapPin, 
+  Phone, 
+  Mail, 
+  ArrowRight,
+  CheckCircle2,
+  Zap,
+  Shield,
+  Feather
+} from 'lucide-react';
+
+// --- DATA ---
+const PRODUCTS = [
+  {
+    id: 1,
+    name: "MIKE Air Glide",
+    category: "Running",
+    price: 129.99,
+    description: "Ultra-lightweight foam meets breathable mesh for your fastest runs yet.",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80"
+  },
+  {
+    id: 2,
+    name: "MIKE Street Vibe",
+    category: "Casual",
+    price: 89.99,
+    description: "Classic silhouette with a modern twist. Perfect for everyday wear.",
+    image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800&q=80"
+  },
+  {
+    id: 3,
+    name: "MIKE Pro Sprint",
+    category: "Sports",
+    price: 149.99,
+    description: "Engineered for explosive speed and multidirectional traction.",
+    image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=800&q=80"
+  },
+  {
+    id: 4,
+    name: "MIKE Urban Classic",
+    category: "Sneaker",
+    price: 109.99,
+    description: "A timeless design updated with premium leather and bold accents.",
+    image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800&q=80"
+  },
+  {
+    id: 5,
+    name: "MIKE Trail Blazer",
+    category: "Outdoor",
+    price: 139.99,
+    description: "Rugged outsole and weather-resistant upper for the toughest trails.",
+    image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&q=80"
+  },
+  {
+    id: 6,
+    name: "MIKE Neon Pulse",
+    category: "Running",
+    price: 159.99,
+    description: "Stand out on night runs with high-visibility reflective detailing.",
+    image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=800&q=80"
+  },
+  {
+    id: 7,
+    name: "MIKE Stealth X",
+    category: "Casual",
+    price: 99.99,
+    description: "All-black premium suede construction for a sleek, understated look.",
+    image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800&q=80"
+  },
+  {
+    id: 8,
+    name: "MIKE Court King",
+    category: "Basketball",
+    price: 179.99,
+    description: "Maximum ankle support and responsive cushioning for the hardwood.",
+    image: "https://images.unsplash.com/photo-1579338559194-a162d19bf842?w=800&q=80"
+  }
+];
+
+// --- COMPONENTS ---
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('home');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
+  const [showToast, setShowToast] = useState(false);
+
+  const navigateTo = (tab) => {
+    setActiveTab(tab);
+    setIsMobileMenuOpen(false);
+    window.scrollTo(0, 0);
+  };
+
+  const addToCart = () => {
+    setCartCount(prev => prev + 1);
+    setShowToast(true);
+    setTimeout(() => setShowToast(false), 3000);
+  };
+
+  return (
+    <div className="min-h-screen bg-neutral-950 text-neutral-100 font-sans selection:bg-red-600 selection:text-white">
+      {/* Navigation */}
+      <nav className="fixed w-full z-50 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800 transition-all duration-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            {/* Logo */}
+            <div 
+              className="flex-shrink-0 flex items-center cursor-pointer group"
+              onClick={() => navigateTo('home')}
+            >
+              <span className="text-3xl font-black tracking-tighter text-white group-hover:text-red-600 transition-colors">
+                MIKE<span className="text-red-600">.</span>
+              </span>
+            </div>
+
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center space-x-8">
+              {['home', 'about', 'products', 'contact'].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => navigateTo(tab)}
+                  className={`text-sm font-semibold uppercase tracking-wider transition-colors hover:text-red-500 ${
+                    activeTab === tab ? 'text-red-600' : 'text-neutral-400'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+
+            {/* Cart & Mobile Toggle */}
+            <div className="flex items-center space-x-6">
+              <button className="relative group p-2">
+                <ShoppingBag className="w-6 h-6 text-neutral-300 group-hover:text-white transition-colors" />
+                {cartCount > 0 && (
+                  <span className="absolute top-0 right-0 bg-red-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center animate-pulse">
+                    {cartCount}
+                  </span>
+                )}
+              </button>
+              
+              <div className="md:hidden flex items-center">
+                <button 
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  className="text-neutral-300 hover:text-white p-2"
+                >
+                  {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden bg-neutral-900 border-b border-neutral-800">
+            <div className="px-4 pt-2 pb-6 space-y-2">
+              {['home', 'about', 'products', 'contact'].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => navigateTo(tab)}
+                  className={`block w-full text-left px-3 py-4 text-base font-bold uppercase tracking-wider ${
+                    activeTab === tab ? 'text-red-600 bg-neutral-950' : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
+                  } rounded-md transition-colors`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Main Content Area */}
+      <main className="pt-20">
+        {activeTab === 'home' && <HomeView navigateTo={navigateTo} addToCart={addToCart} />}
+        {activeTab === 'about' && <AboutView />}
+        {activeTab === 'products' && <ProductsView addToCart={addToCart} />}
+        {activeTab === 'contact' && <ContactView />}
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-neutral-950 border-t border-neutral-900 pt-16 pb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div className="col-span-1 md:col-span-2">
+              <span className="text-3xl font-black tracking-tighter text-white mb-6 block">
+                MIKE<span className="text-red-600">.</span>
+              </span>
+              <p className="text-neutral-400 max-w-sm mb-6">
+                Pushing the boundaries of performance and style. Step into the future of footwear with MIKE.
+              </p>
+              <div className="flex space-x-4">
+                <a href="#" className="w-10 h-10 rounded-full bg-neutral-900 flex items-center justify-center text-neutral-400 hover:bg-red-600 hover:text-white transition-all">
+                  <Instagram className="w-5 h-5" />
+                </a>
+                <a href="#" className="w-10 h-10 rounded-full bg-neutral-900 flex items-center justify-center text-neutral-400 hover:bg-red-600 hover:text-white transition-all">
+                  <Twitter className="w-5 h-5" />
+                </a>
+                <a href="#" className="w-10 h-10 rounded-full bg-neutral-900 flex items-center justify-center text-neutral-400 hover:bg-red-600 hover:text-white transition-all">
+                  <Facebook className="w-5 h-5" />
+                </a>
+              </div>
+            </div>
+            
+            <div>
+              <h3 className="text-white font-bold uppercase tracking-wider mb-6">Quick Links</h3>
+              <ul className="space-y-4 text-neutral-400">
+                <li><button onClick={() => navigateTo('home')} className="hover:text-red-500 transition-colors">Home</button></li>
+                <li><button onClick={() => navigateTo('about')} className="hover:text-red-500 transition-colors">About Us</button></li>
+                <li><button onClick={() => navigateTo('products')} className="hover:text-red-500 transition-colors">Shop All</button></li>
+                <li><button onClick={() => navigateTo('contact')} className="hover:text-red-500 transition-colors">Contact</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-white font-bold uppercase tracking-wider mb-6">Support</h3>
+              <ul className="space-y-4 text-neutral-400">
+                <li><a href="#" className="hover:text-red-500 transition-colors">FAQ</a></li>
+                <li><a href="#" className="hover:text-red-500 transition-colors">Shipping & Returns</a></li>
+                <li><a href="#" className="hover:text-red-500 transition-colors">Size Guide</a></li>
+                <li><a href="#" className="hover:text-red-500 transition-colors">Track Order</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-neutral-900 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-neutral-600">
+            <p>&copy; {new Date().getFullYear()} MIKE Footwear Inc. All rights reserved.</p>
+            <div className="flex space-x-4 mt-4 md:mt-0">
+              <a href="#" className="hover:text-neutral-400">Privacy Policy</a>
+              <a href="#" className="hover:text-neutral-400">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Toast Notification */}
+      <div className={`fixed bottom-6 right-6 bg-green-500 text-white px-6 py-4 rounded-lg shadow-2xl flex items-center space-x-3 transition-all duration-300 z-50 ${showToast ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0 pointer-events-none'}`}>
+        <CheckCircle2 className="w-6 h-6" />
+        <span className="font-semibold">Added to cart successfully!</span>
+      </div>
+    </div>
+  );
+}
+
+// --- SUB-VIEWS ---
+
+function HomeView({ navigateTo, addToCart }) {
+  return (
+    <div className="animate-in fade-in duration-700">
+      {/* Hero Section */}
+      <div className="relative h-[85vh] w-full flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=1600&q=80" 
+            alt="Hero Sneaker" 
+            className="w-full h-full object-cover object-center scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent"></div>
+        </div>
+        
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <div className="inline-block bg-red-600 text-white font-bold px-4 py-1 text-sm uppercase tracking-widest mb-6 rounded-sm">
+              New Collection 2026
+            </div>
+            <h1 className="text-6xl md:text-8xl font-black uppercase tracking-tighter text-white leading-[0.9] mb-6">
+              Step Into <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-800">Style.</span>
+            </h1>
+            <p className="text-lg md:text-xl text-neutral-300 mb-10 max-w-lg leading-relaxed">
+              Unleash your true potential with footwear engineered for uncompromising performance and unapologetic design.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <button 
+                onClick={() => navigateTo('products')}
+                className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 font-bold uppercase tracking-wider transition-colors flex items-center justify-center group"
+              >
+                Shop Now
+                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              </button>
+              <button 
+                onClick={() => navigateTo('about')}
+                className="bg-transparent border border-white hover:bg-white hover:text-black text-white px-8 py-4 font-bold uppercase tracking-wider transition-all flex items-center justify-center"
+              >
+                Explore Collection
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Featured Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="flex justify-between items-end mb-12">
+          <div>
+            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter">Featured Drops</h2>
+            <p className="text-neutral-400 mt-2">The most hyped silhouettes of the season.</p>
+          </div>
+          <button 
+            onClick={() => navigateTo('products')}
+            className="hidden md:flex items-center text-red-500 hover:text-red-400 font-bold uppercase tracking-wider transition-colors"
+          >
+            View All <ArrowRight className="w-5 h-5 ml-2" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {PRODUCTS.slice(0, 3).map(product => (
+            <ProductCard key={product.id} product={product} addToCart={addToCart} />
+          ))}
+        </div>
+        
+        <button 
+          onClick={() => navigateTo('products')}
+          className="md:hidden mt-8 w-full flex justify-center items-center border border-neutral-800 hover:bg-neutral-900 py-4 font-bold uppercase tracking-wider transition-colors"
+        >
+          View All Products
+        </button>
+      </div>
+
+      {/* Banner Strip */}
+      <div className="bg-red-600 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-white mb-6">
+            Join the MIKE Community
+          </h2>
+          <p className="text-red-100 max-w-2xl mx-auto mb-8 text-lg">
+            Sign up for exclusive access to limited drops, events, and special promotions.
+          </p>
+          <div className="flex flex-col sm:flex-row max-w-md mx-auto gap-2">
+            <input 
+              type="email" 
+              placeholder="Enter your email" 
+              className="flex-1 bg-black/20 border border-white/20 text-white placeholder-red-200 px-6 py-4 focus:outline-none focus:border-white"
+            />
+            <button className="bg-black text-white px-8 py-4 font-bold uppercase tracking-wider hover:bg-neutral-900 transition-colors">
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AboutView() {
+  return (
+    <div className="animate-in fade-in duration-700 py-12 md:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Header */}
+        <div className="text-center mb-20">
+          <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6">
+            Our <span className="text-red-600">Story</span>
+          </h1>
+          <p className="text-xl text-neutral-400 max-w-3xl mx-auto">
+            Born from a passion for movement, designed for those who refuse to stand still.
+          </p>
+        </div>
+
+        {/* Split Section 1 */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
+          <div className="order-2 lg:order-1 relative">
+            <div className="absolute inset-0 bg-red-600 translate-x-4 translate-y-4 rounded-xl -z-10"></div>
+            <img 
+              src="https://images.unsplash.com/photo-1552346154-21d32810baa3?w=800&q=80" 
+              alt="Athlete tying shoes" 
+              className="w-full h-auto rounded-xl object-cover shadow-2xl"
+            />
+          </div>
+          <div className="order-1 lg:order-2">
+            <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight mb-6">The Genesis of MIKE</h2>
+            <p className="text-neutral-300 text-lg leading-relaxed mb-6">
+              Founded in 2026, MIKE started with a simple belief: footwear should be an extension of the human body, not a restriction. We set out to engineer shoes that combine cutting-edge technology with street-ready aesthetics.
+            </p>
+            <p className="text-neutral-300 text-lg leading-relaxed">
+              Every curve, every stitch, and every material is meticulously chosen to provide unparalleled support and undeniable style. We don't just make shoes; we craft tools for self-expression.
+            </p>
+          </div>
+        </div>
+
+        {/* Values Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
+          <div className="bg-neutral-900 p-10 rounded-2xl border border-neutral-800 hover:border-red-600/50 transition-colors text-center group">
+            <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-red-600 transition-colors">
+              <Zap className="w-8 h-8 text-white" />
+            </div>
+            <h3 className="text-xl font-bold uppercase tracking-wider mb-4">Innovation</h3>
+            <p className="text-neutral-400">Pushing technological boundaries with proprietary foam compounds and kinetic Return energy systems.</p>
+          </div>
+          
+          <div className="bg-neutral-900 p-10 rounded-2xl border border-neutral-800 hover:border-red-600/50 transition-colors text-center group">
+            <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-red-600 transition-colors">
+              <Feather className="w-8 h-8 text-white" />
+            </div>
+            <h3 className="text-xl font-bold uppercase tracking-wider mb-4">Comfort</h3>
+            <p className="text-neutral-400">Adaptive fit technologies that mold to your foot, ensuring maximum comfort from dawn to dusk.</p>
+          </div>
+
+          <div className="bg-neutral-900 p-10 rounded-2xl border border-neutral-800 hover:border-red-600/50 transition-colors text-center group">
+            <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-red-600 transition-colors">
+              <Shield className="w-8 h-8 text-white" />
+            </div>
+            <h3 className="text-xl font-bold uppercase tracking-wider mb-4">Durability</h3>
+            <p className="text-neutral-400">Premium materials tested in extreme conditions to guarantee your shoes last as long as your journey.</p>
+          </div>
+        </div>
+
+        {/* Mission Statement */}
+        <div className="bg-gradient-to-br from-neutral-900 to-black p-12 md:p-20 rounded-3xl border border-neutral-800 text-center relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-red-600/10 blur-[100px] rounded-full"></div>
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-red-600/10 blur-[100px] rounded-full"></div>
+          
+          <h2 className="text-sm font-bold text-red-500 uppercase tracking-widest mb-4 relative z-10">Our Mission</h2>
+          <p className="text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight max-w-4xl mx-auto relative z-10">
+            "To empower every individual to step into their greatness, one stylish stride at a time."
+          </p>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+function ProductsView({ addToCart }) {
+  return (
+    <div className="animate-in fade-in duration-700 py-12 md:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-neutral-800 pb-8">
+          <div>
+            <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter">
+              Full <span className="text-red-600">Collection</span>
+            </h1>
+            <p className="text-neutral-400 mt-4 max-w-xl">
+              Discover our complete range of premium footwear. From high-performance runners to street-ready classics.
+            </p>
+          </div>
+          <div className="mt-6 md:mt-0 flex space-x-2">
+            <span className="bg-neutral-900 border border-neutral-800 text-neutral-300 px-4 py-2 text-sm font-semibold rounded-full">All ({PRODUCTS.length})</span>
+            <span className="text-neutral-500 px-4 py-2 text-sm font-semibold">Running</span>
+            <span className="text-neutral-500 px-4 py-2 text-sm font-semibold">Casual</span>
+          </div>
+        </div>
+
+        {/* Product Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12">
+          {PRODUCTS.map(product => (
+            <ProductCard key={product.id} product={product} addToCart={addToCart} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ContactView() {
+  return (
+    <div className="animate-in fade-in duration-700 py-12 md:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div className="text-center mb-16">
+          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4">
+            Get in <span className="text-red-600">Touch</span>
+          </h1>
+          <p className="text-neutral-400 max-w-2xl mx-auto">
+            Have questions about our products, orders, or sizing? Our team is ready to help. Drop us a message below.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          {/* Contact Form */}
+          <div className="bg-neutral-900 p-8 md:p-12 rounded-2xl border border-neutral-800">
+            <h2 className="text-2xl font-bold uppercase tracking-wider mb-8">Send a Message</h2>
+            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-bold text-neutral-400 mb-2 uppercase tracking-wide">First Name</label>
+                  <input type="text" className="w-full bg-black border border-neutral-800 rounded-md px-4 py-3 text-white focus:outline-none focus:border-red-600 transition-colors" placeholder="John" />
+                </div>
+                <div>
+                  <label className="block text-sm font-bold text-neutral-400 mb-2 uppercase tracking-wide">Last Name</label>
+                  <input type="text" className="w-full bg-black border border-neutral-800 rounded-md px-4 py-3 text-white focus:outline-none focus:border-red-600 transition-colors" placeholder="Doe" />
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-bold text-neutral-400 mb-2 uppercase tracking-wide">Email Address</label>
+                <input type="email" className="w-full bg-black border border-neutral-800 rounded-md px-4 py-3 text-white focus:outline-none focus:border-red-600 transition-colors" placeholder="john@example.com" />
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-neutral-400 mb-2 uppercase tracking-wide">Message</label>
+                <textarea rows="5" className="w-full bg-black border border-neutral-800 rounded-md px-4 py-3 text-white focus:outline-none focus:border-red-600 transition-colors resize-none" placeholder="How can we help you?"></textarea>
+              </div>
+
+              <button className="w-full bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider py-4 rounded-md transition-colors flex justify-center items-center group">
+                Send Message
+                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </form>
+          </div>
+
+          {/* Info & Map */}
+          <div className="space-y-12">
+            <div>
+              <h2 className="text-2xl font-bold uppercase tracking-wider mb-8">Contact Information</h2>
+              <div className="space-y-6">
+                <div className="flex items-start">
+                  <div className="w-12 h-12 bg-neutral-900 rounded-full flex items-center justify-center text-red-500 mr-6 shrink-0">
+                    <MapPin className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold mb-1">HQ Address</h3>
+                    <p className="text-neutral-400">123 Sneaker Avenue, Innovation District<br/>New York, NY 10001, USA</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start">
+                  <div className="w-12 h-12 bg-neutral-900 rounded-full flex items-center justify-center text-red-500 mr-6 shrink-0">
+                    <Phone className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold mb-1">Phone Number</h3>
+                    <p className="text-neutral-400">+1 (555) 123-MIKE<br/>Mon-Fri, 9am - 6pm EST</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start">
+                  <div className="w-12 h-12 bg-neutral-900 rounded-full flex items-center justify-center text-red-500 mr-6 shrink-0">
+                    <Mail className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold mb-1">Email</h3>
+                    <p className="text-neutral-400">support@mikefootwear.com<br/>press@mikefootwear.com</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Map Placeholder */}
+            <div className="h-64 bg-neutral-900 rounded-2xl border border-neutral-800 overflow-hidden relative group">
+               <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.617544322442!2d-73.9878530845942!3d40.74844047932847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1682522026859!5m2!1sen!2sus" 
+                width="100%" 
+                height="100%" 
+                style={{ border: 0, filter: 'grayscale(1) invert(0.9) contrast(1.2)' }} 
+                allowFullScreen="" 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Store Location"
+              ></iframe>
+              <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-white/10 rounded-2xl"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// --- REUSABLE COMPONENTS ---
+
+function ProductCard({ product, addToCart }) {
+  return (
+    <div className="group flex flex-col">
+      <div className="relative aspect-square bg-neutral-900 rounded-2xl overflow-hidden mb-4 border border-neutral-800 group-hover:border-red-500 transition-colors duration-300">
+        <img 
+          src={product.image} 
+          alt={product.name} 
+          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
+        />
+        {/* Overlay Action */}
+        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+          <button 
+            onClick={addToCart}
+            className="bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider px-6 py-3 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-xl"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div className="absolute top-4 left-4 bg-black/80 backdrop-blur text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded">
+          {product.category}
+        </div>
+      </div>
+      
+      <div className="flex justify-between items-start">
+        <div>
+          <h3 className="text-xl font-bold text-white mb-1 group-hover:text-red-500 transition-colors">{product.name}</h3>
+          <p className="text-sm text-neutral-500 line-clamp-1">{product.description}</p>
+        </div>
+        <span className="text-lg font-black text-white ml-4">${product.price}</span>
+      </div>
+    </div>
+  );
+}
